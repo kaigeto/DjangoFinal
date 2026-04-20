@@ -1,0 +1,112 @@
+{% extends "blog/layout.html" %}
+{% load static %}
+
+{% block title %}Контакты | СораВотч{% endblock %}
+
+{% block static %}
+<link rel="stylesheet" href="{% static 'blog/css/contacts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contacts-container">
+    <h1 class="contacts-title">
+        <i class="fas fa-binoculars"></i>
+        Контакты СораВотч
+        <i class="fas fa-paw"></i>
+    </h1>
+
+    <div class="company-info">
+        <div class="info-card">
+            <div class="info-header">
+                <i class="fas fa-user-secret"></i>
+                <h2>{{ company.name }}</h2>
+            </div>
+            <p class="company-description">{{ company.description }}</p>
+            <div class="sora-badge">
+                <span>🔍 Следим за Сора с 2024 года</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Телефон горячей линии</h3>
+                    <p class="highlight">{{ company.phone }}</p>
+                    <small>Звоните, если увидите Сора!</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Электронная нора</h3>
+                    <p class="highlight">{{ company.email }}</p>
+                    <small>Принимаем фото и видео Сора</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Секретная локация</h3>
+                    <p>{{ company.address }}</p>
+                    <small>Пароль при входе: "Сора — лучший!"</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Режим наблюдения</h3>
+                    <p class="highlight">{{ company.working_hours }}</p>
+                    <small>Сора не спит — и мы не спим!</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form-section">
+        <h2>
+            <i class="fas fa-feather-alt"></i>
+            Сообщить о местонахождении Сора
+            <i class="fas fa-feather-alt"></i>
+        </h2>
+        <form class="contact-form" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Ваше имя (кодовое)" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Ваш Email для связи" required>
+            </div>
+            <div class="form-group">
+                <textarea name="message" placeholder="Где вы видели Сора? Что он делал? Видел ли он свою тень?" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Отправить донесение
+            </button>
+        </form>
+        <p class="form-note">
+            <i class="fas fa-shield-alt"></i>
+            Вся информация строго конфиденциальна. Сора не узнает.
+        </p>
+    </div>
+
+    <div class="fun-fact">
+        <h3>
+            <i class="fas fa-lightbulb"></i>
+            Интересный факт о Сора:
+        </h3>
+        <p>Сурок Сора предсказывает погоду с точностью 39%. Это на 14% точнее, чем подбрасывание монетки!</p>
+    </div>
+</div>
+{% endblock %}

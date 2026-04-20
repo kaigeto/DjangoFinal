@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            СораВотч
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+    <link rel="stylesheet" href="{% static 'blog/css/layout.css' %}">
+    <link rel="shortcut icon" href="{% static 'blog/img/sigmo.png' %}">
+    {% block static %}
+    {% endblock %}
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{% url 'blog:index' %}" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="{% url 'blog:contacts' %}" class="nav-link">
+                <i class="fas fa-address-book"></i>
+                <span>Контакты</span>
+            </a>
+        </div>
+
+        <div class="header-center">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span class="logo-text">СораВотч</span>
+                <i class="fas fa-binoculars"></i>
+            </div>
+        </div>
+
+        <div class="header-right">
+            {% if user.is_authenticated %}
+                <a href="{% url 'users:profile' %}" class="user-greeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ user.username }}</span>
+                </a>
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin:index' %}" class="nav-link admin-link">
+                        <i class="fa fa-cog"></i>
+                        <span>Админка</span>
+                    </a>
+                {% endif %}
+
+                <form class="logout-form" action="{% url 'users:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link logout-btn">
+                        <i class="fa fa-sign-out-alt"></i>
+                        <span>Выйти</span>
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Вход</span>
+                </a>
+                <a href="{% url 'users:register' %}" class="nav-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Регистрация</span>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

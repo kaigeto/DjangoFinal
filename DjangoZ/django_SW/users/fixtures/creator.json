@@ -1,0 +1,22 @@
+[
+  {
+      "model": "auth.user",
+      "pk": 2,
+      "fields": {
+          "username": "creator",
+          "password": "pbkdf2_sha256$1200000$HHuFGC6RflekXgQ7jj3PbX$dmksytBb+P9muvco/NcRaf7mu4ezd4MeI55FfCTacn0=",
+          "last_login": null,
+          "is_superuser": false,
+          "first_name": "",
+          "last_name": "",
+          "email": "aXKkz@example.com",
+          "is_staff": true,
+          "is_active": true,
+          "date_joined": "2022-12-01T12:00:00Z",
+          "groups": [],
+          "user_permissions": [
+            25
+          ]
+      }
+  }
+]

@@ -1,0 +1,170 @@
+{% extends 'blog/layout.html' %}
+{% load static %}
+
+{% block title %}Главная | СораВотч{% endblock %}
+
+{% block static %}
+<link rel="stylesheet" href="{% static 'blog/css/blog_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="blog-list-container">
+
+    {# Заголовок и кнопка создания #}
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="fas fa-newspaper"></i>
+            Лента новостей СораВотч
+            <i class="fas fa-paw"></i>
+        </h1>
+
+        {% if user.is_authenticated %}
+            <a class="btn-create" href="{% url 'blog:create_blog' %}">
+                <i class="fas fa-plus-circle"></i>
+                Создать блог
+            </a>
+        {% endif %}
+    </div>
+
+    {# Поиск #}
+    <form method="GET" class="search-form">
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text"
+                   name="search"
+                   placeholder="Поиск по названию блога..."
+                   value="{{ request.GET.search }}"
+                   class="search-input">
+            <button type="submit" class="search-btn">
+                <i class="fas fa-arrow-right"></i>
+                Найти
+            </button>
+        </div>
+        {% if request.GET.search %}
+            <a href="{% url 'blog:index' %}" class="clear-search">
+                <i class="fas fa-times"></i> Сбросить
+            </a>
+        {% endif %}
+    </form>
+
+    {# Список блогов #}
+    <div class="blog-grid">
+        {% for blog in page_obj %}
+            <article class="blog-card">
+                <div class="blog-card-image" style="background-image: url('{{ blog.image.url }}');">
+                    <div class="blog-card-overlay"></div>
+                    <a href="{{ blog.get_absolute_url }}" class="blog-card-link"></a>
+                </div>
+
+                <div class="blog-card-content">
+                    <h2 class="blog-card-title">
+                        <a href="{{ blog.get_absolute_url }}">{{ blog.title }}</a>
+                    </h2>
+
+                    <p class="blog-card-excerpt">
+                        {{ blog.content|truncatechars:120 }}
+                    </p>
+
+                    <div class="blog-card-meta">
+                        <span class="blog-author">
+                            <i class="fas fa-user-secret"></i>
+                            {{ blog.author }}
+                        </span>
+
+                        {% if blog.author == request.user or request.user.is_superuser %}
+                            <div class="blog-actions">
+                                <a href="{% url 'blog:update_blog' pk=blog.id %}"
+                                   class="action-btn action-edit"
+                                   title="Редактировать">
+                                    <i class="fa fa-pen"></i>
+                                </a>
+                                <a href="{% url 'blog:delete_blog' pk=blog.id %}"
+                                   class="action-btn action-delete"
+                                   title="Удалить">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-binoculars"></i>
+                <h3>Блогов пока нет</h3>
+                <p>Станьте первым, кто расскажет о сурке Сора!</p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'blog:create_blog' %}" class="btn-create">
+                        <i class="fas fa-plus-circle"></i>
+                        Создать первый блог
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    {# Пагинация #}
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination-wrapper">
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+                       class="pagination-link pagination-first">
+                        <i class="fas fa-angle-double-left"></i>
+                        Первая
+                    </a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+                       class="pagination-link pagination-prev">
+                        <i class="fas fa-angle-left"></i>
+                        Назад
+                    </a>
+                {% else %}
+                    <span class="pagination-link disabled">
+                        <i class="fas fa-angle-double-left"></i>
+                        Первая
+                    </span>
+                    <span class="pagination-link disabled">
+                        <i class="fas fa-angle-left"></i>
+                        Назад
+                    </span>
+                {% endif %}
+
+                <span class="pagination-current">
+                    <i class="fas fa-book-open"></i>
+                    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+                       class="pagination-link pagination-next">
+                        Вперёд
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
+                       class="pagination-link pagination-last">
+                        Последняя
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                {% else %}
+                    <span class="pagination-link disabled">
+                        Вперёд
+                        <i class="fas fa-angle-right"></i>
+                    </span>
+                    <span class="pagination-link disabled">
+                        Последняя
+                        <i class="fas fa-angle-double-right"></i>
+                    </span>
+                {% endif %}
+            </nav>
+        </div>
+    {% endif %}
+
+    {# Секретный факт о сурке #}
+    <div class="fun-fact">
+        <i class="fas fa-tree"></i>
+        <span>Сора передаёт привет всем читателям блога!</span>
+        <i class="fas fa-mountain"></i>
+    </div>
+
+</div>
+{% endblock %}

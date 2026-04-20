@@ -1,0 +1,130 @@
+{% extends "blog/layout.html" %}
+{% load static %}
+
+{% block title %}Регистрация | СораВотч{% endblock %}
+
+{% block static %}
+<link rel="stylesheet" href="{% static 'users/css/user_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+
+    <div class="auth-header">
+        <div class="auth-avatar">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h1 class="title">
+            <i class="fas fa-user-secret"></i>
+            Стать агентом СораВотч
+            <i class="fas fa-paw"></i>
+        </h1>
+        <p class="auth-subtitle">Присоединяйтесь к секретной миссии по слежке за сурком Сора</p>
+    </div>
+
+    <div class="div_form">
+        <div class="form">
+            {% if form.errors %}
+                <div class="form-errors">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Пожалуйста, исправьте ошибки в форме
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {# Имя пользователя #}
+                <div class="form-group">
+                    <label for="id_username">
+                        <i class="fas fa-user"></i>
+                        Имя агента
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-secret input-icon"></i>
+                        <input type="text" name="username" id="id_username"
+                               placeholder="Придумайте имя агента"
+                               value="{{ form.username.value|default:'' }}" required>
+                    </div>
+                    {% if form.username.errors %}
+                        <div class="field-error">
+                            <i class="fas fa-times-circle"></i>
+                            {{ form.username.errors.0 }}
+                        </div>
+                    {% endif %}
+                    <small class="field-help">
+                        <i class="fas fa-info-circle"></i>
+                        Обязательное поле. Не более 150 символов. Только буквы, цифры и @/./+/-/_.
+                    </small>
+                </div>
+
+                {# Пароль #}
+                <div class="form-group">
+                    <label for="id_password1">
+                        <i class="fas fa-lock"></i>
+                        Секретный код
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-key input-icon"></i>
+                        <input type="password" name="password1" id="id_password1"
+                               placeholder="Придумайте надёжный пароль" required>
+                    </div>
+                    {% if form.password1.errors %}
+                        <div class="field-error">
+                            <i class="fas fa-times-circle"></i>
+                            {{ form.password1.errors.0 }}
+                        </div>
+                    {% endif %}
+                    <small class="field-help">
+                        <i class="fas fa-info-circle"></i>
+                        Ваш пароль не должен быть слишком простым или похожим на личную информацию.
+                    </small>
+                </div>
+
+                {# Подтверждение пароля #}
+                <div class="form-group">
+                    <label for="id_password2">
+                        <i class="fas fa-check-circle"></i>
+                        Подтверждение кода
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-key input-icon"></i>
+                        <input type="password" name="password2" id="id_password2"
+                               placeholder="Повторите пароль" required>
+                    </div>
+                    {% if form.password2.errors %}
+                        <div class="field-error">
+                            <i class="fas fa-times-circle"></i>
+                            {{ form.password2.errors.0 }}
+                        </div>
+                    {% endif %}
+                    <small class="field-help">
+                        <i class="fas fa-info-circle"></i>
+                        Для подтверждения введите тот же пароль ещё раз.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i>
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Уже есть аккаунт?</p>
+                <a href="{% url 'users:login' %}" class="btn-auth-link">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти в нору
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="fun-fact fun-fact-auth">
+        <i class="fas fa-paw"></i>
+        <span> Сора лично одобряет новых агентов! </span>
+        <i class="fas fa-paw"></i>
+    </div>
+
+</div>
+{% endblock %}
